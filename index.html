@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi" class=""> <!-- Bắt đầu với class rỗng, JS sẽ thêm 'dark' nếu cần -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bất Động Sản - Tìm Kiếm Ngôi Nhà Mơ Ước</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style cho scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        #chatbot-container {
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+    </style>
+    <script>
+        // Cấu hình Tailwind cho dark mode
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {"50":"#eff6ff","100":"#dbeafe","200":"#bfdbfe","300":"#93c5fd","400":"#60a5fa","500":"#3b82f6","600":"#2563eb","700":"#1d4ed8","800":"#1e40af","900":"#1e3a8a","950":"#172554"}
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary-600 dark:text-primary-400">
+                AI BĐS
+            </a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="hover:text-primary-500">Mua</a>
+                <a href="#" class="hover:text-primary-500">Thuê</a>
+                <a href="#" class="hover:text-primary-500">Dự án</a>
+                <a href="#" class="hover:text-primary-500">Tư vấn AI</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                    <!-- Sun Icon -->
+                    <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                    <!-- Moon Icon -->
+                    <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+                <a href="#" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition">Đăng nhập</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        
+        <!-- Hero Section -->
+        <section class="text-center py-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-gray-900 dark:text-white">Tìm Kiếm Ngôi Nhà Mơ Ước</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">Với sự trợ giúp của Trí Tuệ Nhân Tạo, việc tìm kiếm chưa bao giờ dễ dàng hơn.</p>
+            
+            <div class="max-w-2xl mx-auto bg-white dark:bg-gray-800 p-4 rounded-lg shadow-lg flex flex-col sm:flex-row items-center gap-2">
+                <input type="text" placeholder="Nhập yêu cầu của bạn, ví dụ: 'căn hộ 2 tỷ gần trường học'..." class="w-full p-3 border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600">
+                <button class="w-full sm:w-auto px-6 py-3 bg-primary-600 text-white font-semibold rounded-md hover:bg-primary-700 transition whitespace-nowrap">
+                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    Tìm kiếm AI
+                </button>
+            </div>
+        </section>
+
+        <!-- Gợi ý cá nhân hóa Section -->
+        <section class="py-12">
+            <h2 class="text-3xl font-bold mb-8 text-center">Gợi ý dành cho bạn</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property Card 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Căn+Hộ+Mẫu" alt="Bất động sản" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Căn hộ cao cấp The Peak Garden</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Quận 7, TP. Hồ Chí Minh</p>
+                        <div class="flex justify-between items-center mb-4 text-sm">
+                            <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.518.759a11.024 11.024 0 005.276 5.276l.76-1.518a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C6.477 18 2 13.523 2 8V3z"></path></svg>2 PN</span>
+                            <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 3a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2H5zm0 2h10v7h-2V7a1 1 0 10-2 0v3H5V5z" clip-rule="evenodd"></path></svg>2 WC</span>
+                            <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 00-1 1v1h14V3a1 1 0 00-1-1H5zM4 6h12v11a1 1 0 01-1 1H5a1 1 0 01-1-1V6z" clip-rule="evenodd"></path></svg>75 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary-600 dark:text-primary-400">3.5 Tỷ</p>
+                            <button class="px-4 py-2 bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-300 rounded-lg font-semibold hover:bg-primary-200 dark:hover:bg-primary-800">Xem chi tiết</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/1d4ed8/ffffff?text=Nhà+Phố+Mẫu" alt="Bất động sản" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Nhà phố thương mại Verosa Park</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">TP. Thủ Đức, TP. Hồ Chí Minh</p>
+                        <div class="flex justify-between items-center mb-4 text-sm">
+                           <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.518.759a11.024 11.024 0 005.276 5.276l.76-1.518a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C6.477 18 2 13.523 2 8V3z"></path></svg>4 PN</span>
+                            <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 3a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2H5zm0 2h10v7h-2V7a1 1 0 10-2 0v3H5V5z" clip-rule="evenodd"></path></svg>3 WC</span>
+                            <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 00-1 1v1h14V3a1 1 0 00-1-1H5zM4 6h12v11a1 1 0 01-1 1H5a1 1 0 01-1-1V6z" clip-rule="evenodd"></path></svg>120 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary-600 dark:text-primary-400">12 Tỷ</p>
+                            <button class="px-4 py-2 bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-300 rounded-lg font-semibold hover:bg-primary-200 dark:hover:bg-primary-800">Xem chi tiết</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/1e40af/ffffff?text=Đất+Nền+Mẫu" alt="Bất động sản" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Đất nền dự án Gem Sky World</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Long Thành, Đồng Nai</p>
+                        <div class="flex justify-between items-center mb-4 text-sm">
+                            <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"></path><path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm3 0a1 1 0 011-1h1a1 1 0 110 2H8a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>Sổ đỏ</span>
+                            <span class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 00-1 1v1h14V3a1 1 0 00-1-1H5zM4 6h12v11a1 1 0 01-1 1H5a1 1 0 01-1-1V6z" clip-rule="evenodd"></path></svg>100 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary-600 dark:text-primary-400">2.2 Tỷ</p>
+                            <button class="px-4 py-2 bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-300 rounded-lg font-semibold hover:bg-primary-200 dark:hover:bg-primary-800">Xem chi tiết</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+         <section class="py-12">
+            <h2 class="text-3xl font-bold mb-8 text-center">Khám phá trên bản đồ</h2>
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg h-96 flex items-center justify-center">
+                <p class="text-gray-500 text-xl">[Khu vực hiển thị Bản đồ tương tác]</p>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- AI Chat Components -->
+    <div class="fixed bottom-8 right-8 z-[999]">
+        <!-- Chatbot Window -->
+        <div id="chatbot-container" class="fixed bottom-28 right-8 w-full max-w-sm h-[70vh] max-h-[600px] bg-white dark:bg-gray-800 rounded-xl shadow-2xl flex flex-col hidden transform transition-all duration-300 origin-bottom-right">
+            <!-- Chatbot Header -->
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+                <h3 class="font-bold text-lg">Trợ lý AI</h3>
+                <button id="chatbot-close-btn" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <!-- Messages Area -->
+            <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+                <!-- AI Welcome Message -->
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">AI</div>
+                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 max-w-xs">
+                        <p class="text-sm">Xin chào! Tôi có thể giúp gì cho bạn trong việc tìm kiếm bất động sản mơ ước?</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Input Area -->
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                    <input id="chatbot-input" type="text" placeholder="Nhập tin nhắn..." class="w-full p-3 border border-gray-300 rounded-md focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600">
+                    <button id="chatbot-send-btn" class="p-3 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Floating Button -->
+        <button id="ai-chat-button" class="bg-primary-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform">
+             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-16">
+        <div class="container mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-primary-600 dark:text-primary-400 mb-4">AI BĐS</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Nền tảng tư vấn và giao dịch bất động sản ứng dụng Trí Tuệ Nhân Tạo hàng đầu.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Khám phá</h4>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="hover:text-primary-500">Mua nhà</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-primary-500">Thuê nhà</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-primary-500">Dự án nổi bật</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Công ty</h4>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="hover:text-primary-500">Về chúng tôi</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-primary-500">Liên hệ</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-primary-500">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kết nối với chúng tôi</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-primary-500"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                        <a href="#" class="text-gray-500 hover:text-primary-500"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-4 text-center text-sm text-gray-500">
+                <p>&copy; 2024 AI Bất Động Sản. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // JavaScript cho Dark/Light Mode Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+
+        // JavaScript cho Chatbot
+        const aiChatButton = document.getElementById('ai-chat-button');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotCloseBtn = document.getElementById('chatbot-close-btn');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSendBtn = document.getElementById('chatbot-send-btn');
+
+        aiChatButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('hidden');
+        });
+
+        chatbotCloseBtn.addEventListener('click', () => {
+            chatbotContainer.classList.add('hidden');
+        });
+
+        const addMessage = (message, sender) => {
+            const messageWrapper = document.createElement('div');
+            // Sanitize message to prevent HTML injection
+            const sanitizedMessage = message.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            
+            if (sender === 'user') {
+                messageWrapper.className = 'flex justify-end';
+                messageWrapper.innerHTML = `
+                    <div class="bg-primary-600 text-white rounded-lg p-3 max-w-[80%]">
+                        <p class="text-sm">${sanitizedMessage}</p>
+                    </div>
+                `;
+            } else {
+                messageWrapper.className = 'flex items-start gap-3';
+                messageWrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">AI</div>
+                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 max-w-[80%]">
+                        <p class="text-sm">${sanitizedMessage}</p>
+                    </div>
+                `;
+            }
+            chatbotMessages.appendChild(messageWrapper);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight; // Auto-scroll to bottom
+        };
+
+        const handleSendMessage = () => {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+
+                // Simulate AI response
+                setTimeout(() => {
+                    const aiResponse = "Cảm ơn bạn đã cung cấp thông tin. Dựa trên yêu cầu của bạn, tôi tìm thấy một vài lựa chọn phù hợp. Bạn có muốn xem chi tiết không?";
+                    addMessage(aiResponse, 'ai');
+                }, 1000);
+            }
+        };
+
+        chatbotSendBtn.addEventListener('click', handleSendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
+
